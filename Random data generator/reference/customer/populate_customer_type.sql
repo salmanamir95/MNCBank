@@ -1,0 +1,47 @@
+-- Requires: Tables/customer/create_customer_type.sql
+-- Source: docs/05_DATABASE_ADMINISTRATION/04_Schemas_ERDs_and_Data_Dictionaries/customer/customer_category.md, which explains what each type covers.
+-- Run once only: there are no keys yet, so a second run inserts every customer type again.
+
+INSERT INTO core.customer_type
+    (sr_no, customer_type_code, customer_type_desc, maker_id, maker_dt_stamp, checker_id, checker_dt_stamp)
+VALUES
+    (1, 'IND', 'Individual', 'SYSTEM', now(), 'SYSTEM', now()),
+    (2, 'SOL', 'Sole Proprietorship', 'SYSTEM', now(), 'SYSTEM', now()),
+    (3, 'PAR', 'Partnership', 'SYSTEM', now(), 'SYSTEM', now()),
+    (4, 'SME', 'Micro, Small & Medium Enterprise (MSME)', 'SYSTEM', now(), 'SYSTEM', now()),
+    (5, 'COR', 'Corporate', 'SYSTEM', now(), 'SYSTEM', now()),
+    (6, 'MNC', 'Multinational Corporation (MNC)', 'SYSTEM', now(), 'SYSTEM', now()),
+    (7, 'FIN', 'Financial Institution', 'SYSTEM', now(), 'SYSTEM', now()),
+    (8, 'NBF', 'Non-Bank Financial Institution (NBFI)', 'SYSTEM', now(), 'SYSTEM', now()),
+    (9, 'INF', 'Investment Fund', 'SYSTEM', now(), 'SYSTEM', now()),
+    (10, 'IIN', 'Institutional Investor', 'SYSTEM', now(), 'SYSTEM', now()),
+    (11, 'GOV', 'Government / Public Sector', 'SYSTEM', now(), 'SYSTEM', now()),
+    (12, 'SOE', 'State-Owned Enterprise (SOE)', 'SYSTEM', now(), 'SYSTEM', now()),
+    (13, 'PIO', 'Public International Organization', 'SYSTEM', now(), 'SYSTEM', now()),
+    (14, 'NGO', 'Nonprofit / Non-Governmental Organization (NGO)', 'SYSTEM', now(), 'SYSTEM', now()),
+    (15, 'TRS', 'Trust', 'SYSTEM', now(), 'SYSTEM', now()),
+    (16, 'FDN', 'Foundation', 'SYSTEM', now(), 'SYSTEM', now()),
+    (17, 'COP', 'Cooperative / Mutual Organization', 'SYSTEM', now(), 'SYSTEM', now()),
+    (18, 'ASC', 'Association / Membership Organization', 'SYSTEM', now(), 'SYSTEM', now()),
+    (19, 'EDU', 'Educational Institution', 'SYSTEM', now(), 'SYSTEM', now()),
+    (20, 'HLT', 'Healthcare Institution', 'SYSTEM', now(), 'SYSTEM', now()),
+    (21, 'REL', 'Religious Institution', 'SYSTEM', now(), 'SYSTEM', now()),
+    (22, 'REA', 'Real Estate / Property Entity', 'SYSTEM', now(), 'SYSTEM', now()),
+    (23, 'SPV', 'Special-Purpose Entity (SPE / SPV)', 'SYSTEM', now(), 'SYSTEM', now()),
+    (24, 'HLD', 'Holding Company', 'SYSTEM', now(), 'SYSTEM', now()),
+    (25, 'JVE', 'Partnership / Joint Venture Entity', 'SYSTEM', now(), 'SYSTEM', now()),
+    (26, 'PRO', 'Professional Practice / Firm', 'SYSTEM', now(), 'SYSTEM', now()),
+    (27, 'SWF', 'Sovereign Wealth Fund', 'SYSTEM', now(), 'SYSTEM', now()),
+    (28, 'PEN', 'Pension / Retirement Fund', 'SYSTEM', now(), 'SYSTEM', now()),
+    (29, 'INS', 'Insurance Entity', 'SYSTEM', now(), 'SYSTEM', now()),
+    (30, 'PAY', 'Payment / Electronic Money Institution', 'SYSTEM', now(), 'SYSTEM', now()),
+    (31, 'BRK', 'Broker / Dealer', 'SYSTEM', now(), 'SYSTEM', now()),
+    (32, 'CUS', 'Custodian / Securities Services Institution', 'SYSTEM', now(), 'SYSTEM', now()),
+    (33, 'UTL', 'Utility / Infrastructure Entity', 'SYSTEM', now(), 'SYSTEM', now()),
+    (34, 'DIP', 'Diplomatic Mission / Consular Entity', 'SYSTEM', now(), 'SYSTEM', now()),
+    (35, 'POL', 'Political Organization', 'SYSTEM', now(), 'SYSTEM', now()),
+    (36, 'CLB', 'Club / Society', 'SYSTEM', now(), 'SYSTEM', now()),
+    (37, 'AGR', 'Agricultural / Farming Entity', 'SYSTEM', now(), 'SYSTEM', now()),
+    (38, 'PBO', 'Public Benefit / Development Organization', 'SYSTEM', now(), 'SYSTEM', now()),
+    (39, 'OTH', 'Other Legal Entity / Legal Arrangement', 'SYSTEM', now(), 'SYSTEM', now()),
+    (40, 'UNC', 'Unclassified / Pending Classification', 'SYSTEM', now(), 'SYSTEM', now());
