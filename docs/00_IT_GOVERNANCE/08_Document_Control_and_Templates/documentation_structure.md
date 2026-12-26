@@ -9,7 +9,7 @@ All documentation follows the structure below. The `docs` folder is its root.
 3. **Create a folder when its first document is written.** A missing folder means nothing has been documented there yet.
 4. **Document only what exists.** Never invent policies, test results, audit evidence, contracts or systems to fill a folder.
 5. **Keep each document in one place.** If it is relevant to several folders, store it in the best match and link to it from the others.
-6. **Group by business area** inside a folder when it helps, using the same names as in `Tables`: `location`, `branch`, `customer` and `rules`.
+6. **Group by business area** inside a folder when it helps, using the same names as in `Tables`: `location`, `branch`, `customer`, `account` and `rules`.
 7. **Link every document** from the [start page](../../README.md), directly or through another document.
 
 `README.md` and `project_progress.md` stay at the root of `docs`, because they cover the whole project.
@@ -35,7 +35,7 @@ Two folders cover data dictionaries: one under software development and one unde
 |---|---|
 | `00_IT_GOVERNANCE/08_Document_Control_and_Templates` | This document |
 | `05_DATABASE_ADMINISTRATION/01_Governance_and_Standards` | `database.md` |
-| `05_DATABASE_ADMINISTRATION/04_Schemas_ERDs_and_Data_Dictionaries` | `location`, `branch`, `customer` and `rules` |
+| `05_DATABASE_ADMINISTRATION/04_Schemas_ERDs_and_Data_Dictionaries` | `location`, `branch`, `customer`, `account` and `rules` |
 
 ## Full structure
 

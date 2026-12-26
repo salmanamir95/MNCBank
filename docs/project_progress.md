@@ -4,19 +4,21 @@
 
 ## 1. Summary
 
-The project is at the database design stage. The `core` schema and thirteen tables are designed and scripted. Reference data is scripted for all eight lookup tables, and test data for `core.branch`, `core.customer` and `core.customer_type_map`.
+The project is at the database design stage. The `core` schema and sixteen tables are designed and scripted. Reference data is scripted for all ten lookup tables, and test data for `core.branch`, `core.customer` and `core.customer_type_map`.
 
 | Area | Status |
 |---|---|
 | `core` schema | Scripted |
-| Tables | 13 scripted: 2 main tables, 8 lookup tables, 1 map table, 2 rules tables |
-| Reference data | All 8 lookup tables scripted |
+| Tables | 16 scripted: 3 main tables, 10 lookup tables, 1 map table, 2 rules tables |
+| Reference data | All 10 lookup tables scripted |
 | Format rules | `core.regex_rule` and `core.regex_tag` scripted, identity rules only |
 | Test data | `core.branch`, `core.customer` and `core.customer_type_map` scripted |
 | Schema name rule | Scripted |
 | Customer types | 40 types scripted, listed in [customer_category.md](05_DATABASE_ADMINISTRATION/04_Schemas_ERDs_and_Data_Dictionaries/customer/customer_category.md) |
 | Customer sub types | 1,600 scripted, 40 for each customer type. 38 of the 40 lists are drafts awaiting review |
-| Database | All 13 tables created in `bank` and confirmed loaded |
+| Account categories | 15 Level 1 categories scripted, listed in [account_category.md](05_DATABASE_ADMINISTRATION/04_Schemas_ERDs_and_Data_Dictionaries/account/account_category.md) |
+| Accounts | `core.account` scripted, described in [account.md](05_DATABASE_ADMINISTRATION/04_Schemas_ERDs_and_Data_Dictionaries/account/account.md). No account data yet |
+| Database | 13 of the 16 tables created in `bank` and confirmed loaded. `account`, `account_category` and `currency` are not confirmed |
 | Documentation | Every table, column and rule documented, starting at `docs/README.md` |
 | Procedures | None yet |
 | Keys, constraints, indexes, triggers | None, by project rule for now |
@@ -28,8 +30,8 @@ The project is at the database design stage. The `core` schema and thirteen tabl
 | Folder | Contents |
 |---|---|
 | `Schema` | `core.sql` |
-| `Tables` | 13 table scripts, in `location` (3), `branch` (1), `customer` (7) and `rules` (2) |
-| `Random data generator/reference` | 10 scripts of real lists, in `location` (3), `customer` (5) and `rules` (2) |
+| `Tables` | 16 table scripts, in `location` (4), `branch` (1), `customer` (7), `account` (2) and `rules` (2) |
+| `Random data generator/reference` | 12 scripts of real lists, in `location` (4), `customer` (5), `account` (1) and `rules` (2) |
 | `Random data generator/test` | 3 scripts of made-up data, in `branch` (1) and `customer` (2) |
 | `DB rules` | `require_schema_name.sql` |
 | `Procedures` | Empty |
@@ -45,14 +47,15 @@ For an empty database. Within a step, run the files in the order shown. Run each
 |---|---|---|
 | 1 | `Schema` | `core.sql` |
 | 2 | `DB rules` | `require_schema_name.sql` |
-| 3 | `Tables` | All 13 files, in any order |
-| 4 | `Random data generator/reference/location` | `populate_country`, `populate_region`, `populate_city` |
+| 3 | `Tables` | All 16 files, in any order |
+| 4 | `Random data generator/reference/location` | `populate_country`, `populate_region`, `populate_city`, `populate_currency` |
 | 5 | `Random data generator/reference/rules` | `populate_regex_tag`, `populate_regex_rule` |
 | 6 | `Random data generator/reference/customer` | `populate_salutation`, `populate_gender`, `populate_identity_type`, `populate_customer_type`, `populate_customer_sub_type` |
-| 7 | `Random data generator/test/branch` | `populate_branch` |
-| 8 | `Random data generator/test/customer` | `populate_customer`, `populate_customer_type_map` |
+| 7 | `Random data generator/reference/account` | `populate_account_category` |
+| 8 | `Random data generator/test/branch` | `populate_branch` |
+| 9 | `Random data generator/test/customer` | `populate_customer`, `populate_customer_type_map` |
 
-Steps 7 and 8 are test data only.
+Steps 8 and 9 are test data only.
 
 ## 3. Design rules in force
 
@@ -65,6 +68,7 @@ Steps 7 and 8 are test data only.
 - **Scripts stay current:** data changes go in the table's populate script, and column changes go in its create script.
 - **Unique customer codes:** every customer type and sub type code is unique across both tables. A sub type cannot reuse a type code or another sub type's code. The database does not enforce this yet.
 - **One type, several sub types:** a customer has exactly one customer type and can have several sub types. Every sub type must belong to that customer type. The database does not enforce this yet.
+- **One CIF, many accounts:** a customer can have many accounts, and each account belongs to exactly one CIF. The database does not enforce this yet.
 - **Generic customer table:** `core.customer` holds only information common to all customers. Details specific to a customer type go in other tables, to be developed later.
 - **Format rules in one place:** all regex and format rules go into `core.regex_rule`, and their tags are explained in `core.regex_tag`.
 - **Schema names are mandatory:** tables must be written as `core.customer`, not `customer`. `require_schema_name.sql` applies this by emptying the database's default schema search path.
@@ -92,7 +96,9 @@ The five required columns are in every table and are not repeated below.
 | Branch | `branch_code` char(3), `branch_name` varchar(100) |
 | Address | Address columns, listed below |
 
-**Address columns, the same in both tables:** `house_num` varchar(50), `street`, `block`, `town` varchar(100), `city_code`, `region_code` varchar(3), `country_code` char(2)
+**`core.account`:** `account_no`, `cif_no` varchar(20), `branch_code`, `account_category_code`, `currency_code` char(3), `open_date` date
+
+**Address columns, the same in `customer` and `branch`:** `house_num` varchar(50), `street`, `block`, `town` varchar(100), `city_code`, `region_code` varchar(3), `country_code` char(2)
 
 ### Lookup tables
 
@@ -101,8 +107,10 @@ The five required columns are in every table and are not repeated below.
 | `core.country` | `country_code` char(2), `country_name` varchar(100), `phone_code` varchar(5) |
 | `core.region` | `country_code` char(2), `region_code` varchar(3), `region_name` varchar(100) |
 | `core.city` | `country_code` char(2), `region_code` varchar(3), `city_code` varchar(3), `city_name` varchar(100) |
+| `core.currency` | `currency_code` char(3), `currency_name` varchar(100), `minor_unit` smallint |
 | `core.customer_type` | `customer_type_code` char(3), `customer_type_desc` varchar(100) |
 | `core.customer_sub_type` | `customer_type_code` char(3), `sub_type_code` varchar(7), `sub_type_desc` varchar(100) |
+| `core.account_category` | `account_category_code` char(3), `account_category_desc` varchar(100) |
 | `core.identity_type` | `country_code` char(2), `identity_code` varchar(10), `identity_desc` varchar(100), `identity_char_limit` integer, `identity_rule` varchar(100) |
 | `core.gender` | `gender_code` char(1), `gender_desc` varchar(50) |
 | `core.salutation` | `salutation_code` char(3), `salutation_desc` varchar(50) |
@@ -137,6 +145,10 @@ These links work by matching codes. The database does not enforce them.
 | `customer_type_map.cif_no` | `customer.cif_no` |
 | `customer_type_map.customer_type_code` + `sub_type_code` | The same two columns in `customer_sub_type` |
 | `customer_sub_type.customer_type_code` | `customer_type.customer_type_code` |
+| `account.cif_no` | `customer.cif_no` |
+| `account.branch_code` | `branch.branch_code` |
+| `account.currency_code` | `currency.currency_code` |
+| `account.account_category_code` | `account_category.account_category_code` |
 | `customer.identity_type` | `identity_type.identity_code` |
 | `customer.mobile_code` | `country.phone_code` |
 | `regex_rule.rule_tag` | `regex_tag.tag_code` |
@@ -154,9 +166,11 @@ Region codes repeat between countries, so a region is always identified together
 | `country` | 249 | All ISO 3166-1 countries and territories |
 | `region` | 3,590 | Top-level ISO 3166-2 regions of 200 countries |
 | `city` | 3,094 | 406 in Pakistan, 2,688 elsewhere |
+| `currency` | 155 | Active ISO 4217 currencies, without fund units, metals and special codes |
 | `salutation` | 7 | General salutations only |
 | `gender` | 7 | Male, female and five further options |
 | `customer_type` | 40 | Individuals, businesses, institutions and other organizations |
+| `account_category` | 15 | Deposit, lending, investment and special purpose accounts |
 | `identity_type` | 461 | 16 for Pakistan, 436 for 198 other countries, 9 used worldwide |
 | `regex_rule` | 6 | The regex for each identity tag |
 | `regex_tag` | 6 | The meaning of each identity tag |
@@ -202,7 +216,7 @@ Confirmed on 26 December 2026 by row counts run in the `bank` database.
 | `customer_type_map` | 1,680 | Yes |
 
 - The database was 8,846 kB before the customer tables were loaded, including PostgreSQL's own system data.
-- **Not confirmed:** whether the schema name rule is active.
+- **Not confirmed:** whether the schema name rule is active, and whether the `account`, `account_category` and `currency` scripts have been run.
 - The row counts confirm that the data is loaded. They do not check that each value is correct.
 
 ## 8. Known limits of the current design
@@ -214,6 +228,7 @@ Confirmed on 26 December 2026 by row counts run in the `bank` database.
 - `sr_no` is not generated automatically and must be supplied for every row.
 - `identity_char_limit` and `identity_rule` are stored but not checked against `identity_value`. Nothing yet uses `core.regex_rule` to compare them.
 - `core.customer` is designed for people. It has no columns for a company name or registration number, so the test customers are only `IND` and `SOL`.
+- `core.account` has no balance, status or closing date.
 - `core.customer` has no columns for nationality or tax residence.
 
 ## 9. Undecided
@@ -222,3 +237,7 @@ Confirmed on 26 December 2026 by row counts run in the `bank` database.
 - Whether each customer type is marked in the table as a person or an organization.
 - Whether a CIF number is unique across the whole bank or only within one country.
 - Whether `sr_no` should be generated automatically.
+- The account number format.
+- How account balances and account status are stored.
+- How joint customers are handled, because each account belongs to one CIF.
+- Which customer types may hold each account category.

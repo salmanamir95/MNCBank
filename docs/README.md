@@ -1,17 +1,20 @@
 # Simple Bank: Documentation
 
-Simple Bank is a PostgreSQL database for a multinational bank, with the most detailed coverage for Pakistan. It currently holds the bank's locations, branches, customer classification and test customers. It has no accounts or transactions yet.
+Simple Bank is a PostgreSQL database for a multinational bank, with the most detailed coverage for Pakistan. It currently holds the bank's locations, branches, customer classification and test customers. The account tables are scripted, but there are no accounts or transactions yet.
 
 ## Where to look
 
 | Topic | Document |
 |---|---|
 | Countries, regions and cities | [location.md](05_DATABASE_ADMINISTRATION/04_Schemas_ERDs_and_Data_Dictionaries/location/location.md) |
+| Currencies and their decimal places | [currency.md](05_DATABASE_ADMINISTRATION/04_Schemas_ERDs_and_Data_Dictionaries/location/currency.md) |
 | Branches | [branch.md](05_DATABASE_ADMINISTRATION/04_Schemas_ERDs_and_Data_Dictionaries/branch/branch.md) |
 | Customers, and how types and sub types are linked to them | [customer.md](05_DATABASE_ADMINISTRATION/04_Schemas_ERDs_and_Data_Dictionaries/customer/customer.md) |
 | Salutations, genders and identity documents | [customer_lookup.md](05_DATABASE_ADMINISTRATION/04_Schemas_ERDs_and_Data_Dictionaries/customer/customer_lookup.md) |
 | The 40 customer types, defined | [customer_category.md](05_DATABASE_ADMINISTRATION/04_Schemas_ERDs_and_Data_Dictionaries/customer/customer_category.md) |
 | The 1,600 customer sub types, defined | [customer_sub_type.md](05_DATABASE_ADMINISTRATION/04_Schemas_ERDs_and_Data_Dictionaries/customer/customer_sub_type.md) |
+| Accounts, and how they are linked to customers | [account.md](05_DATABASE_ADMINISTRATION/04_Schemas_ERDs_and_Data_Dictionaries/account/account.md) |
+| The 15 account categories, defined | [account_category.md](05_DATABASE_ADMINISTRATION/04_Schemas_ERDs_and_Data_Dictionaries/account/account_category.md) |
 | Format rules, such as the shape of an identity number | [regex.md](05_DATABASE_ADMINISTRATION/04_Schemas_ERDs_and_Data_Dictionaries/rules/regex.md) |
 | Database-wide rules | [database.md](05_DATABASE_ADMINISTRATION/01_Governance_and_Standards/database.md) |
 | The folder structure, and which folder a document belongs in | [documentation_structure.md](00_IT_GOVERNANCE/08_Document_Control_and_Templates/documentation_structure.md) |
@@ -29,6 +32,7 @@ Simple Bank is a PostgreSQL database for a multinational bank, with the most det
 | CIF number | Customer Information File number. It identifies one customer |
 | Customer type | The broad kind of customer, also called Level 1 or L1. Each customer has one |
 | Customer sub type | A narrower group inside a type, also called Level 2 or L2. A customer can have several |
+| Account category | The broad kind of account, such as Current or Savings. Also called Level 1 or L1 |
 | Maker | The person or system that entered a row |
 | Checker | The person or system that approved it |
 | Reference data | Real lists the bank needs in every environment |
@@ -36,7 +40,7 @@ Simple Bank is a PostgreSQL database for a multinational bank, with the most det
 
 ## Columns in every table
 
-These five columns are in all 13 tables, so the other documents do not repeat them.
+These five columns are in all 16 tables, so the other documents do not repeat them.
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -60,6 +64,10 @@ country ── region ── city
                                       customer_type_map
                                                │
                          customer_type ── customer_sub_type
+
+customer ──┐
+branch ────┼── account ── account_category
+currency ──┘
 
 identity_type ── regex_rule ── regex_tag
 ```
